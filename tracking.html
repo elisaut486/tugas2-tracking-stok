@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Pengiriman</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="index.html"><span class="logo">S</span><span>Stok & Tracking</span></a>
+    <div class="nav-links">
+      <a href="stok.html">Stok</a>
+      <a href="tracking.html">Tracking</a>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+    <div class="page-title">
+      <div>
+        <h1>🚚 Tracking Pengiriman</h1>
+        <p>Lacak Delivery Order, buat data DO baru, dan pantau riwayat perjalanan.</p>
+      </div>
+      <button class="btn btn-accent" id="btn-toggle-do">➕ Buat DO Baru</button>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card"><div class="stat-icon" style="background:#dbeafe;">📋</div><div><div class="stat-value" id="stat-do">0</div><div class="stat-label">Total DO</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fef3c7;">🔄</div><div><div class="stat-value" id="stat-proses">0</div><div class="stat-label">Dalam Proses</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#dcfce7;">✅</div><div><div class="stat-value" id="stat-terkirim">0</div><div class="stat-label">Terkirim</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#ede9fe;">📦</div><div><div class="stat-value" id="stat-paket">0</div><div class="stat-label">Paket Aktif</div></div></div>
+    </section>
+
+    <section class="card panel-hidden" id="do-form-panel">
+      <div class="card-header"><h2>Buat Delivery Order Baru</h2></div>
+      <div class="card-body">
+        <form id="do-form">
+          <div class="form-grid">
+            <div class="form-group"><label>Nomor DO</label><input class="form-control" id="no-do" readonly></div>
+            <div class="form-group"><label>Tanggal Kirim</label><input class="form-control" id="tanggal" type="date"><span class="form-error" id="err-tanggal">Tanggal wajib diisi.</span></div>
+            <div class="form-group"><label>Nama Penerima</label><input class="form-control" id="nama-penerima" placeholder="Nama penerima"><span class="form-error" id="err-nama-penerima">Nama wajib diisi.</span></div>
+            <div class="form-group"><label>Ekspedisi</label><select class="form-control" id="ekspedisi"><option value="">Pilih</option><option>JNE</option><option>J&T</option><option>Pos Indonesia</option><option>SiCepat</option><option>Anteraja</option></select><span class="form-error" id="err-ekspedisi">Ekspedisi wajib dipilih.</span></div>
+            <div class="form-group"><label>Paket</label><input class="form-control" id="paket" placeholder="PAKET-UT-001"><span class="form-error" id="err-paket">Paket wajib diisi.</span></div>
+            <div class="form-group"><label>Total Biaya</label><input class="form-control" id="total" type="number" min="0" placeholder="120000"><span class="form-error" id="err-total">Total tidak valid.</span></div>
+            <div class="form-group"><label>Status Awal</label><select class="form-control" id="status"><option>Pemesanan</option><option selected>Penerimaan</option><option>Dalam Perjalanan</option><option>Tiba di Tujuan</option><option>Terkirim</option></select></div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+            <button class="btn" type="submit">💾 Simpan DO</button>
+            <button class="btn btn-outline" type="button" id="btn-reset-do">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="tracking-grid">
+      <div class="card">
+        <div class="card-header"><h2>Cari Nomor DO</h2></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>Nomor DO</label>
+            <div style="display:flex; gap:8px;">
+              <input class="form-control" id="search-do" placeholder="Contoh: DO2025-0001">
+              <button class="btn" id="btn-search-do">Cari</button>
+            </div>
+          </div>
+          <p class="help" style="margin-top:10px;">Klik salah satu DO di bawah untuk melihat detail tracking.</p>
+          <div class="do-list" id="do-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Detail Tracking</h2></div>
+        <div class="card-body" id="tracking-detail">
+          <div class="empty"><div class="big">🔍</div><p>Masukkan nomor DO atau pilih dari daftar untuk melihat detail.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>

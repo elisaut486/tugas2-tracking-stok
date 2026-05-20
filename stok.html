@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stok Barang</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="index.html"><span class="logo">S</span><span>Stok & Tracking</span></a>
+    <div class="nav-links">
+      <a href="stok.html">Stok</a>
+      <a href="tracking.html">Tracking</a>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+    <div class="page-title">
+      <div>
+        <h1>📦 Manajemen Stok</h1>
+        <p>Kelola stok barang/bahan ajar, filter data, dan pantau stok yang perlu reorder.</p>
+      </div>
+      <button class="btn btn-accent" id="btn-toggle-form">➕ Tambah Stok</button>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card"><div class="stat-icon" style="background:#dbeafe;">📚</div><div><div class="stat-value" id="stat-item">0</div><div class="stat-label">Jumlah Item</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#dcfce7;">✅</div><div><div class="stat-value" id="stat-aman">0</div><div class="stat-label">Stok Aman</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fef3c7;">⚠️</div><div><div class="stat-value" id="stat-menipis">0</div><div class="stat-label">Stok Menipis</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fee2e2;">⛔</div><div><div class="stat-value" id="stat-habis">0</div><div class="stat-label">Stok Habis</div></div></div>
+    </section>
+
+    <section class="card panel-hidden" id="stock-form-panel">
+      <div class="card-header"><h2 id="form-title">Tambah Data Stok</h2></div>
+      <div class="card-body">
+        <form id="stock-form">
+          <input type="hidden" id="edit-index" value="">
+          <div class="form-grid">
+            <div class="form-group"><label>Kode Barang</label><input class="form-control" id="kode" placeholder="EKMA4116"><span class="form-error" id="err-kode">Kode wajib diisi.</span></div>
+            <div class="form-group"><label>Nama Barang</label><input class="form-control" id="nama" placeholder="Pengantar Manajemen"><span class="form-error" id="err-nama">Nama wajib diisi.</span></div>
+            <div class="form-group"><label>Kategori</label><select class="form-control" id="kategori"><option value="">Pilih</option><option>MK Wajib</option><option>MK Pilihan</option><option>Praktikum</option><option>Problem-Based</option><option>Lainnya</option></select><span class="form-error" id="err-kategori">Kategori wajib dipilih.</span></div>
+            <div class="form-group"><label>Lokasi/UPBJJ</label><input class="form-control" id="lokasi" placeholder="Jakarta"><span class="form-error" id="err-lokasi">Lokasi wajib diisi.</span></div>
+            <div class="form-group"><label>Rak</label><input class="form-control" id="rak" placeholder="R1-A3"></div>
+            <div class="form-group"><label>Harga</label><input class="form-control" id="harga" type="number" min="0" placeholder="65000"><span class="form-error" id="err-harga">Harga tidak valid.</span></div>
+            <div class="form-group"><label>Stok Saat Ini</label><input class="form-control" id="stok" type="number" min="0" placeholder="28"><span class="form-error" id="err-stok">Stok tidak valid.</span></div>
+            <div class="form-group"><label>Minimum Stok</label><input class="form-control" id="minimum" type="number" min="0" placeholder="20"><span class="form-error" id="err-minimum">Minimum stok tidak valid.</span></div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+            <button class="btn" type="submit">💾 Simpan</button>
+            <button class="btn btn-outline" type="button" id="btn-reset">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>Filter Data Stok</h2></div>
+      <div class="card-body">
+        <div class="filter-row">
+          <div class="form-group"><label>Cari</label><input class="form-control" id="search" placeholder="Cari kode/nama/lokasi..."></div>
+          <div class="form-group"><label>Kategori</label><select class="form-control" id="filter-kategori"><option value="">Semua</option><option>MK Wajib</option><option>MK Pilihan</option><option>Praktikum</option><option>Problem-Based</option><option>Lainnya</option></select></div>
+          <div class="form-group"><label>Status</label><select class="form-control" id="filter-status"><option value="">Semua</option><option value="Aman">Aman</option><option value="Menipis">Menipis</option><option value="Habis">Habis</option></select></div>
+          <div class="form-group"><label>Urutkan</label><select class="form-control" id="sort-by"><option value="nama">Nama</option><option value="stok">Stok</option><option value="harga">Harga</option></select></div>
+          <button class="btn btn-outline" id="btn-reset-filter">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Daftar Stok</h2>
+        <span class="help" id="table-info">Menampilkan 0 data</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kode</th>
+              <th>Nama Barang</th>
+              <th>Kategori</th>
+              <th>Lokasi</th>
+              <th>Rak</th>
+              <th>Harga</th>
+              <th>Stok</th>
+              <th>Minimum</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="stock-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/stok.js"></script>
+</body>
+</html>
